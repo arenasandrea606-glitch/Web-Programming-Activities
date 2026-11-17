@@ -1,53 +1,159 @@
 <!DOCTYPE html>
-<html lang=""en">
+<html lang="en">
 <head>
-    <meta charset="UTF=8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
-    <title> Don Mariano Marcos Memorial State University</title>
-    <link rel="stylesheet" href="style2.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official Campus Notices Board for the University of the Philippines Baguio">
+  <title>UP Baguio — Campus Notices Board</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <header>
-        <div class="header-top">
-            <div class="logo-container">
-                <div class="logo-placeholder">LOGO</div>
-                <div class="university-title">Don Mariano Marcos Memorial State University</div>
-                <p>Hi!</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img src="C:\Users\Andrea\OneDrive\Desktop\ArenasWebProg\University_of_the_Philippines_seal_2017.png" alt="University of the Philippines Baguio Official Seal" width="76" height="76" class="campus-logo">
+        <div class="brand-text">
+          <p class="university-name">University of the Philippines Baguio</p>
+          <h1>Campus Notices Board</h1>
+          <p class="tagline">Official student advisories, academic schedules, and campus announcements</p>
         </div>
-        </div>
-    </header>
-
-    <nav>
+      </div>
+      
+      <nav aria-label="Main">
         <ul>
-            <li><a href="#" class="active">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#">Register</a></li>
+          <li><a href="#notices">Announcements</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#deadlines">Deadlines</a></li>
+          <li><a href="#submit">Post a Notice</a></li>
         </ul>
-    </nav>
-
-    <div class="main-container">
-        <div class="login-card">
-            <div class="form-section">
-                <h2>Login Form</h2>
-                <form>
-                    <div class="input-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-                    <button type="submit" class="login-btn">Login</button>
-                </form>
-            </div>
-            <div class="image-section">
-                <img src="demsu.png" alt="University Campus"/>
-            </div>
-        </div>
+      </nav>
     </div>
+  </header>
+
+  <main class="board-layout">
+    <!-- Left Column: Main Announcements -->
+    <section id="notices" class="primary-column">
+      <h2>Latest Campus Announcements</h2>
+
+      <article class="notice pinned">
+        <div class="notice-header">
+          <span class="tag tag-pinned">Pinned · Academic</span>
+          <time datetime="2026-11-14">14 November 2026</time>
+        </div>
+        <h3>Extended Reading Room Hours at the UPB Main Library</h3>
+        <p>The University Library will remain open until 9:00 PM from Monday to Friday to accommodate students preparing for final examinations. Please present your validated UPB RFID at the circulation desk upon entry.</p>
+      </article>
+
+      <article class="notice">
+        <div class="notice-header">
+          <span class="tag tag-event">Campus Event</span>
+          <time datetime="2026-11-16">16 November 2026</time>
+        </div>
+        <h3>College of Science Research Colloquium at Sarmiento Hall</h3>
+        <p>All undergraduate students are invited to attend the annual Science and Computing Research Colloquium at Teatro Amianan, Isabelo delos Reyes Building. Certificate of attendance will be issued to registered participants.</p>
+      </article>
+
+      <article class="notice">
+        <div class="notice-header">
+          <span class="tag tag-general">General Advisory</span>
+          <time datetime="2026-11-18">18 November 2026</time>
+        </div>
+        <h3>Scheduled Power &amp; Wi-Fi Maintenance near Oblation Plaza</h3>
+        <p>The Information Technology Foundation (ITF) will conduct network router upgrades across the Alumni Building and Kolehiyo ng Agham this Sunday from 6:00 AM to 10:00 AM. Eduroam access will be temporarily intermittent.</p>
+      </article>
+    </section>
+
+    <!-- Right Column: Categories, Deadlines & Form -->
+    <div class="secondary-column">
+      <section id="categories" class="panel-box">
+        <h2>Notice Categories</h2>
+        <ul class="category-list">
+          <li><strong>Academic:</strong> Exam schedules, SAIS enlistment, and class suspensions</li>
+          <li><strong>Campus Event:</strong> Colloquiums, Teatro Amianan shows, and org fairs</li>
+          <li><strong>General Advisory:</strong> ITF maintenance, health services, and RFID validation</li>
+        </ul>
+      </section>
+
+      <section id="deadlines" class="panel-box">
+        <h2>Upcoming Deadlines</h2>
+        <table>
+          <caption>1st Semester AY 2026–2027</caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">Office</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dropping of Subjects</td>
+              <td>OUR</td>
+              <td>20 Nov 2026</td>
+            </tr>
+            <tr>
+              <td>Student Evaluation (SET)</td>
+              <td>SAIS Portal</td>
+              <td>27 Nov 2026</td>
+            </tr>
+            <tr>
+              <td>SLAS Renewal</td>
+              <td>OSA</td>
+              <td>04 Dec 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="submit" class="panel-box">
+        <h2>Post a New Notice</h2>
+        <p class="form-intro">Submit an announcement for review by the Office of Student Affairs.</p>
+        
+        <form action="#" method="post" class="notice-form">
+          <p>
+            <label for="title">Notice Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g., General Assembly at Sarmiento Hall" required maxlength="100">
+          </p>
+
+          <fieldset>
+            <legend>Classification &amp; Date</legend>
+            <div class="form-row">
+              <p class="form-field">
+                <label for="category">Category</label>
+                <select id="category" name="category">
+                  <option value="academic">Academic</option>
+                  <option value="event">Campus Event</option>
+                  <option value="general">General Advisory</option>
+                </select>
+              </p>
+
+              <p class="form-field">
+                <label for="date">Effective Date</label>
+                <input type="date" id="date" name="date" required>
+              </p>
+            </div>
+          </fieldset>
+
+          <p>
+            <label for="message">Announcement Details</label>
+            <textarea id="message" name="message" rows="3" placeholder="Write complete details, venue, and target audience..." required></textarea>
+          </p>
+
+          <p>
+            <label for="email">UP Mail Address</label>
+            <input type="email" id="email" name="email" placeholder="username@up.edu.ph" required>
+          </p>
+
+          <button type="submit">Submit Notice</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 University of the Philippines Baguio &bull; Governor Pack Road, Baguio City</p>
+  </footer>
 
 </body>
 </html>

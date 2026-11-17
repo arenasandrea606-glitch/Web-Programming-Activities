@@ -1,0 +1,382 @@
+/* =========================================
+   1. UP MAROON, FOREST GREEN & GOLD VARIABLES
+   ========================================= */
+:root {
+  --up-maroon: #7b1113;       /* Official UP Maroon */
+  --up-maroon-dark: #560b0d;  /* Darker Maroon for hover */
+  --up-maroon-soft: #fae6e7;  /* Soft Maroon Tint */
+  
+  --up-green: #014421;        /* Official UP Forest Green */
+  --up-green-soft: #e6f2ec;   /* Soft Green Tint */
+  
+  --up-yellow: #f3aa20;       /* Official UP Gold/Yellow */
+  --up-yellow-soft: #fef6e4;  /* Soft Gold Tint */
+  --up-glow: rgba(243, 170, 32, 0.55); /* Glowing Gold Shadow */
+  
+  --surface: #ffffff;
+  --page: #f6f7f5;
+  --text-main: #1c1f1d;
+  --text-muted: #525954;
+  --border: #d5dcd7;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================
+   2. RESET & BASE TYPOGRAPHY
+   ========================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Swabeng scroll kapag pinindot ang nav */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0;
+  background-color: var(--page);
+  color: var(--text-main);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: var(--up-maroon);
+  border-bottom: 2px solid var(--up-yellow);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   3. HEADER & FLEX NAVIGATION
+   ========================================= */
+.site-header {
+  background-color: var(--up-maroon);
+  color: #ffffff;
+  padding: 22px 24px;
+  border-bottom: 5px solid var(--up-yellow);
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.campus-logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+  border: 2px solid var(--up-yellow);
+}
+
+.university-name {
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--up-yellow);
+  margin: 0 0 2px 0;
+}
+
+.site-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: var(--up-green);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--up-yellow);
+  color: var(--text-main);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* =========================================
+   4. TWO-COLUMN FLEXBOX BOARD LAYOUT & GLOW TARGET
+   ========================================= */
+.board-layout {
+  max-width: 1160px;
+  margin: 28px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.primary-column {
+  flex: 1 1 560px;
+  border-radius: var(--radius);
+  padding: 18px;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.secondary-column {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* GLOW EFFECT KAPAG CLINICK SA NAVIGATION (:target) */
+section {
+  scroll-margin-top: 24px;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+section:target {
+  box-shadow: 0 0 0 3px var(--up-yellow), 0 0 24px 6px var(--up-glow);
+  border-color: var(--up-maroon);
+}
+
+#notices:target {
+  background-color: var(--surface);
+}
+
+/* =========================================
+   5. NOTICE CARDS & TAGS
+   ========================================= */
+.notice {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--up-green);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.notice.pinned {
+  border-left: 6px solid var(--up-maroon);
+}
+
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.notice h3 {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 3px 10px;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+}
+
+.tag-pinned {
+  background-color: var(--up-maroon);
+  color: #ffffff;
+}
+
+.tag-event {
+  background-color: var(--up-green-soft);
+  color: var(--up-green);
+}
+
+.tag-general {
+  background-color: var(--up-yellow-soft);
+  color: #7c5200;
+}
+
+/* =========================================
+   6. SIDEBAR PANELS, LIST & TABLE
+   ========================================= */
+.panel-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--up-green);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.category-list {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.category-list li {
+  margin-bottom: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 10px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--up-green);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--up-green-soft);
+}
+
+/* =========================================
+   7. NOTICE SUBMISSION FORM
+   ========================================= */
+.form-intro {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+legend {
+  font-weight: 700;
+  color: var(--up-green);
+  padding: 0 6px;
+  font-size: 0.88rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-field {
+  flex: 1;
+  margin: 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.93rem;
+  background-color: var(--page);
+  color: var(--text-main);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--up-yellow);
+  border-color: var(--up-maroon);
+}
+
+button {
+  width: 100%;
+  background-color: var(--up-maroon);
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--up-maroon-dark);
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+footer {
+  background-color: var(--up-green);
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 0.88rem;
+  border-top: 4px solid var(--up-yellow);
+  margin-top: 32px;
+}
