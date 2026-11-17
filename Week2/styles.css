@@ -1,6 +1,3 @@
-/* =========================================
-   1. UP MAROON, FOREST GREEN & GOLD VARIABLES
-   ========================================= */
 :root {
   --up-maroon: #7b1113;       /* Official UP Maroon */
   --up-maroon-dark: #560b0d;  /* Darker Maroon for hover */
@@ -22,9 +19,6 @@
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* =========================================
-   2. RESET & BASE TYPOGRAPHY
-   ========================================= */
 * {
   box-sizing: border-box;
 }
@@ -55,9 +49,6 @@ h2 {
   margin-bottom: 16px;
 }
 
-/* =========================================
-   3. HEADER & FLEX NAVIGATION
-   ========================================= */
 .site-header {
   background-color: var(--up-maroon);
   color: #ffffff;
