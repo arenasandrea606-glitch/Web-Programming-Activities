@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cupang Integrated School - Campus Notices</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <div class="brand-group">
+      <img src="CupangLogo.png" alt="Cupang Integrated School Official Logo" width="56" height="56">
+      <div>
+        <h1>Cupang Integrated School</h1>
+        <p>Campus Notices Board</p>
+      </div>
+    </div>
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#submit">Post a Notice</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    
+    <section id="notices">
+      <h2>Latest Campus Announcements</h2>
+      
+      <div class="notices" id="notices-container">
+        <article class="notice">
+          <h3 class="notice-title">Early Registration for Kindergarten &amp; Grade 7</h3>
+          <p class="meta">
+            <time datetime="2026-01-12">12 January 2026</time> · <span class="tag">Academic</span>
+          </p>
+          <p class="notice-body">Early registration is open at the Registrar's Office from 8:00 AM to 4:00 PM. Bring a photocopy of the PSA Birth Certificate and SF9.</p>
+        </article>
+
+        <article class="notice">
+          <h3 class="notice-title">Brigada Eskwela &amp; Campus Clean-Up Drive</h3>
+          <p class="meta">
+            <time datetime="2026-01-15">15 January 2026</time> · <span class="tag">Event</span>
+          </p>
+          <p class="notice-body">All parents, alumni, and student leaders are invited to join our campus-wide clean-up and classroom repainting this Saturday.</p>
+        </article>
+
+        <article class="notice">
+          <h3 class="notice-title">Updated School Gate &amp; ID Policy</h3>
+          <p class="meta">
+            <time datetime="2026-01-18">18 January 2026</time> · <span class="tag">General</span>
+          </p>
+          <p class="notice-body">All learners must wear their official school ID upon entering the main gate. Visitors must log in at the guardhouse.</p>
+        </article>
+
+        <article class="notice">
+          <h3 class="notice-title">SSG &amp; SPG Leadership Election Filing</h3>
+          <p class="meta">
+            <time datetime="2026-01-20">20 January 2026</time> · <span class="tag">Event</span>
+          </p>
+          <p class="notice-body">Interested student candidates for Supreme Student Government may now claim their Certificate of Candidacy at the Guidance Office.</p>
+        </article>
+
+        <article class="notice">
+          <h3 class="notice-title">Distribution of 2nd Quarter Report Cards</h3>
+          <p class="meta">
+            <time datetime="2026-01-22">22 January 2026</time> · <span class="tag">Academic</span>
+          </p>
+          <p class="notice-body">Parents and guardians are requested to meet with class advisers in their respective classrooms from 1:00 PM to 4:00 PM.</p>
+        </article>
+
+        <article class="notice">
+          <h3 class="notice-title">School Canteen Healthy Menu Advisory</h3>
+          <p class="meta">
+            <time datetime="2026-01-24">24 January 2026</time> · <span class="tag">General</span>
+          </p>
+          <p class="notice-body">In line with DepEd nutrition guidelines, only nutritious snacks and drinks will be served at the school canteen starting next week.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="submit">
+      <h2>Post a Notice</h2>
+      <div class="form-card" id="submit-container">
+        <form id="notice-form" action="#" method="post">
+          <p>
+            <label for="title">Notice Title</label><br>
+            <input type="text" id="title" name="title" required maxlength="100">
+          </p>
+          <p>
+            <label for="category">Category</label><br>
+            <select id="category" name="category">
+              <option value="academic">Academic</option>
+              <option value="event">Event</option>
+              <option value="general">General</option>
+            </select>
+          </p>
+          <p>
+            <label for="date">Date</label><br>
+            <input type="date" id="date" name="date">
+          </p>
+          <p>
+            <label for="message">Message</label><br>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </p>
+          <p>
+            <label for="email">Coordinator Email</label><br>
+            <input type="email" id="email" name="email" required>
+          </p>
+          <button type="submit" id="submit-btn">Post Notice</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sidebar / Aside para sa Deadlines (Step 5 ng Week 3 Lab) -->
+  <aside id="deadlines">
+    <h2>Upcoming Deadlines</h2>
+    <table>
+      <caption>Important Dates This Month</caption>
+      <thead>
+        <tr>
+          <th scope="col">Activity</th>
+          <th scope="col">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Early Registration Ends</td>
+          <td>20 January</td>
+        </tr>
+        <tr>
+          <td>Division Science Fair Qualifier</td>
+          <td>25 January</td>
+        </tr>
+        <tr>
+          <td>3rd Quarter Examination</td>
+          <td>29 January</td>
+        </tr>
+      </tbody>
+    </table>
+  </aside>
+
+  <footer id="site-footer">
+    <p>Cupang Integrated School — Campus Notices Board</p>
+  </footer>
+
+</body>
+</html>
