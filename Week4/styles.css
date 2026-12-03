@@ -1,400 +1,269 @@
 :root {
-  --up-maroon: #7b1113;       /* Official UP Maroon */
-  --up-maroon-dark: #560b0d;  /* Darker Maroon for hover */
-  --up-maroon-soft: #fae6e7;  /* Soft Maroon Tint */
-  
-  --up-green: #014421;        /* Official UP Forest Green */
-  --up-green-soft: #e6f2ec;   /* Soft Green Tint */
-  
-  --up-yellow: #f3aa20;       /* Official UP Gold/Yellow */
-  --up-yellow-soft: #fef6e4;  /* Soft Gold Tint */
-  --up-glow: rgba(243, 170, 32, 0.55); /* Glowing Gold Shadow */
-  
+  --brand: #0b3d91; 
+  --brand-soft: #fff3b0;  
+  --accent: #f4c430;      
   --surface: #ffffff;
-  --page: #f6f7f5;
-  --text-main: #1c1f1d;
-  --text-muted: #525954;
-  --border: #d5dcd7;
-  --radius: 10px;
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --page: #f4f7fa;
+  --text: #1f2933;
+  --border: #d9e2ec;
+  --radius: 8px;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth; /* Swabeng scroll kapag pinindot ang nav */
-}
-
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
   margin: 0;
-  background-color: var(--page);
-  color: var(--text-main);
+  background: var(--page);
+  color: var(--text);
 }
 
-h1, h2, h3 {
-  line-height: 1.25;
-  margin-top: 0;
+.board-wrapper {
+  display: grid;
+  gap: 16px;
 }
 
-h2 {
-  font-size: 1.3rem;
-  color: var(--up-maroon);
-  border-bottom: 2px solid var(--up-yellow);
-  padding-bottom: 6px;
-  margin-bottom: 16px;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-.site-header {
-  background-color: var(--up-maroon);
-  color: #ffffff;
-  padding: 22px 24px;
-  border-bottom: 5px solid var(--up-yellow);
-}
-
-.header-inner {
-  max-width: 1160px;
-  margin: 0 auto;
+header {
+  background: var(--brand);
+  color: white;
+  padding: 16px 24px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
-.campus-logo {
-  width: 76px;
-  height: 76px;
-  object-fit: contain;
-  background-color: #ffffff;
+.header-logo, .splash-logo {
   border-radius: 50%;
-  padding: 4px;
-  border: 2px solid var(--up-yellow);
+  background: #ffffff;
+  padding: 2px;
 }
 
-.university-name {
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--up-yellow);
-  margin: 0 0 2px 0;
+.brand-group h1 {
+  font-size: 1.5rem;
+  margin: 0;
 }
 
-.site-header h1 {
-  font-size: 1.8rem;
-  margin-bottom: 4px;
-}
-
-.tagline {
+.brand-group p {
   margin: 0;
   font-size: 0.9rem;
-  opacity: 0.9;
 }
 
 nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 nav a {
-  display: inline-block;
-  color: #ffffff;
+  color: white;
   text-decoration: none;
-  background-color: var(--up-green);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 8px 14px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a.nav-login {
+  background: var(--accent);
+  color: #1f2933;
+  font-weight: 700;
+  padding: 6px 14px;
   border-radius: 6px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-nav a:hover,
-nav a:focus {
-  background-color: var(--up-yellow);
-  color: var(--text-main);
-  transform: translateY(-2px);
-  outline: none;
+nav a.nav-login:hover {
+  background: #ffffff;
+  text-decoration: none;
 }
 
-/* =========================================
-   4. TWO-COLUMN FLEXBOX BOARD LAYOUT & GLOW TARGET
-   ========================================= */
-.board-layout {
-  max-width: 1160px;
-  margin: 28px auto;
-  padding: 0 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 28px;
+.user-banner {
+  background: var(--accent);
+  color: #1f2933;
+  text-align: center;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 0.92rem;
 }
 
-.primary-column {
-  flex: 1 1 560px;
-  border-radius: var(--radius);
-  padding: 18px;
-  transition: box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
-.secondary-column {
-  flex: 1 1 380px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+aside {
+  padding: 0 16px;
 }
 
-/* GLOW EFFECT KAPAG CLINICK SA NAVIGATION (:target) */
-section {
-  scroll-margin-top: 24px;
-  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+.notices {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
 }
 
-section:target {
-  box-shadow: 0 0 0 3px var(--up-yellow), 0 0 24px 6px var(--up-glow);
-  border-color: var(--up-maroon);
-}
-
-#notices:target {
-  background-color: var(--surface);
-}
-
-/* =========================================
-   5. NOTICE CARDS & TAGS
-   ========================================= */
 .notice {
-  background-color: var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 5px solid var(--up-green);
+  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: 18px 22px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
+  padding: 16px;
 }
 
-.notice.pinned {
-  border-left: 6px solid var(--up-maroon);
-}
-
-.notice-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.notice h3 {
-  font-size: 1.15rem;
-  color: var(--text-main);
-  margin-bottom: 8px;
-}
-
-.notice p:last-child {
-  margin-bottom: 0;
+.notice > h3 {
+  margin-top: 0;
 }
 
 .tag {
-  display: inline-block;
-  font-weight: 700;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: bold;
   border-radius: 4px;
-  padding: 3px 10px;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  letter-spacing: 0.5px;
-}
-
-.tag-pinned {
-  background-color: var(--up-maroon);
-  color: #ffffff;
-}
-
-.tag-event {
-  background-color: var(--up-green-soft);
-  color: var(--up-green);
-}
-
-.tag-general {
-  background-color: var(--up-yellow-soft);
-  color: #7c5200;
-}
-
-/* =========================================
-   6. SIDEBAR PANELS, LIST & TABLE
-   ========================================= */
-.panel-box {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--up-green);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-
-.category-list {
-  padding-left: 18px;
-  margin: 0;
-  font-size: 0.93rem;
-}
-
-.category-list li {
-  margin-bottom: 8px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
 }
 
 table {
-  width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-caption {
-  caption-side: bottom;
-  text-align: left;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 8px;
+  width: 100%;
+  background: var(--surface);
+  display: block;
+  overflow-x: auto;
 }
 
 th, td {
   border: 1px solid var(--border);
-  padding: 9px 10px;
+  padding: 8px;
   text-align: left;
 }
 
 th {
-  background-color: var(--up-green);
-  color: #ffffff;
-  font-weight: 600;
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 
-tbody tr:nth-child(even) {
-  background-color: var(--up-green-soft);
-}
-
-/* =========================================
-   7. NOTICE SUBMISSION FORM
-   ========================================= */
-.form-intro {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 14px;
-}
-
-fieldset {
+.form-card {
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px;
+  max-width: 600px;
 }
 
-legend {
-  font-weight: 700;
-  color: var(--up-green);
-  padding: 0 6px;
-  font-size: 0.88rem;
-}
-
-.form-row {
-  display: flex;
-  gap: 12px;
-}
-
-.form-field {
-  flex: 1;
-  margin: 0;
-}
-
-label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 4px;
+.form-card p:first-child {
+  margin-top: 0;
 }
 
 input, select, textarea {
   width: 100%;
-  padding: 9px 11px;
+  padding: 8px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 4px;
   font: inherit;
-  font-size: 0.93rem;
-  background-color: var(--page);
-  color: var(--text-main);
+  background: var(--surface);
+  color: var(--text);
 }
 
 input:focus, select:focus, textarea:focus {
-  outline: 3px solid var(--up-yellow);
-  border-color: var(--up-maroon);
+  outline: 3px solid var(--brand);
 }
 
 button {
-  width: 100%;
-  background-color: var(--up-maroon);
-  color: #ffffff;
+  background: var(--brand);
+  color: white;
   border: 0;
-  border-radius: 6px;
-  padding: 11px 20px;
+  border-radius: var(--radius);
+  padding: 10px 20px;
   font: inherit;
-  font-weight: 700;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: var(--up-maroon-dark);
+  background: #163b69;
 }
 
-/* =========================================
-   8. FOOTER
-   ========================================= */
 footer {
-  background-color: var(--up-green);
-  color: #ffffff;
   text-align: center;
-  padding: 18px 16px;
-  font-size: 0.88rem;
-  border-top: 4px solid var(--up-yellow);
-  margin-top: 32px;
+  padding: 16px;
 }
 
-nav a.nav-login {
-  background-color: var(--up-yellow);
-  color: var(--text-main);
-  border-color: var(--up-yellow);
+/* Mobile-First Media Queries */
+@media (min-width: 600px) {
+  .notices {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-nav a.nav-login:hover,
-nav a.nav-login:focus {
-  background-color: #ffffff;
-  color: var(--up-maroon);
+@media (min-width: 960px) {
+  .board-wrapper {
+    grid-template-columns: 1fr 300px;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "banner banner"
+      "main   aside"
+      "footer footer";
+  }
+
+  header {
+    grid-area: header;
+    padding: 24px 32px;
+  }
+
+  .user-banner {
+    grid-area: banner;
+  }
+
+  main {
+    grid-area: main;
+  }
+
+  aside {
+    grid-area: aside;
+    padding: 0 24px 0 0;
+  }
+
+  footer {
+    grid-area: footer;
+  }
+
+  .notices {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* =========================================
-   9. SPLASH, AUTH SCREENS & DARK MODE
+   SPLASH, AUTH SCREENS & DARK MODE
    ========================================= */
 .hidden {
   display: none !important;
 }
 
-/* Splash Screen */
 #splash {
   min-height: 100vh;
-  background-color: var(--up-maroon);
+  background: var(--brand);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -402,26 +271,25 @@ nav a.nav-login:focus {
   align-items: center;
   gap: 10px;
   text-align: center;
+  padding: 20px;
 }
 
 .splash-title {
-  font-size: 2.2rem;
+  font-size: 2rem;
   margin: 4px 0 0;
-  color: #ffffff;
 }
 
 .splash-sub {
   margin: 0 0 12px;
-  color: var(--up-yellow);
+  color: var(--accent);
   font-weight: 600;
-  letter-spacing: 0.5px;
 }
 
 .loader {
   width: 44px;
   height: 44px;
   border: 4px solid rgba(255, 255, 255, 0.25);
-  border-top-color: var(--up-yellow);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -430,47 +298,23 @@ nav a.nav-login:focus {
   to { transform: rotate(360deg); }
 }
 
-/* Login Nav Button & User Banner */
-nav a.nav-login {
-  background-color: var(--up-yellow);
-  color: #1c1f1d;
-  border-color: var(--up-yellow);
-}
-
-nav a.nav-login:hover,
-nav a.nav-login:focus {
-  background-color: #ffffff;
-  color: var(--up-maroon);
-}
-
-.user-banner {
-  background-color: var(--up-green);
-  color: #ffffff;
-  text-align: center;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Login & Register Screens */
 .auth-screen {
   min-height: 100vh;
   display: grid;
   place-content: center;
   padding: 24px;
-  background-color: var(--page);
+  background: var(--page);
 }
 
 .card {
   display: grid;
   gap: 12px;
   padding: 28px 24px;
-  width: min(92vw, 360px);
+  width: min(92vw, 350px);
   border-radius: var(--radius);
-  background-color: var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 5px solid var(--up-maroon);
-  box-shadow: var(--shadow);
+  border-top: 5px solid var(--brand);
 }
 
 .auth-header {
@@ -479,13 +323,11 @@ nav a.nav-login:focus {
   align-items: center;
   gap: 8px;
   text-align: center;
-  margin-bottom: 4px;
 }
 
 .auth-header h2 {
-  border: none;
   margin: 0;
-  padding: 0;
+  color: var(--brand);
 }
 
 .message {
@@ -506,7 +348,7 @@ nav a.nav-login:focus {
 }
 
 .auth-links a {
-  color: var(--up-maroon);
+  color: var(--brand);
   font-weight: 600;
   text-decoration: none;
 }
@@ -515,38 +357,58 @@ nav a.nav-login:focus {
   text-decoration: underline;
 }
 
-/* Dark Mode Toggle Button */
 .theme {
   position: fixed;
   bottom: 1rem;
   right: 1rem;
-  width: auto;
   padding: 8px 14px;
   font-size: 0.85rem;
-  background-color: var(--up-green);
+  font-weight: 700;
+  background: var(--brand);
   color: #ffffff;
-  border: 2px solid var(--up-yellow);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  border: 2px solid var(--accent);
   z-index: 1000;
 }
 
-.theme:hover {
-  background-color: var(--up-yellow);
-  color: #1c1f1d;
-}
-
-/* Dark Mode Colors */
 [data-theme="dark"] {
-  --surface: #1e2022;
-  --page: #121415;
-  --text-main: #f1f3f2;
-  --text-muted: #a8b0ab;
-  --border: #323634;
-  --up-green-soft: #162b20;
-  --up-yellow-soft: #2e2410;
+  --surface: #1e242b;
+  --page: #12161b;
+  --text: #f1f5f9;
+  --border: #2e3742;
 }
 
-[data-theme="dark"] h2,
+[data-theme="dark"] .auth-header h2,
 [data-theme="dark"] .auth-links a {
-  color: var(--up-yellow);
+  color: var(--accent);
+}
+
+.notices-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.notices-header h2 {
+  margin: 0;
+}
+
+.search-box {
+  max-width: 340px;
+  padding: 10px 14px;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.empty-msg {
+  padding: 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-weight: 600;
 }
