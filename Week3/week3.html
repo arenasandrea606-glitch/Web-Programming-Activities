@@ -3,150 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cupang Integrated School - Campus Notices</title>
+  <meta name="description" content="Official Campus Notices Board for Cupang Integrated School">
+  <title>Cupang Integrated School — Campus Notices Board</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header id="site-header">
+  <header id="site-header" class="site-header">
     <div class="brand-group">
-      <img src="CupangLogo.png" alt="Cupang Integrated School Official Logo" width="56" height="56">
-      <div>
+      <img src="CupangLogo.png" alt="Cupang Integrated School Official Logo" id="school-logo" class="campus-logo" width="76" height="76">
+      <div class="brand-text">
+        <p class="school-label">Department of Education · Region IV-A</p>
         <h1>Cupang Integrated School</h1>
-        <p>Campus Notices Board</p>
+        <p class="tagline">Official student advisories, academic schedules, and campus announcements</p>
       </div>
     </div>
 
     <nav aria-label="Main">
       <ul>
-        <li><a href="#notices">Notices</a></li>
-        <li><a href="#deadlines">Deadlines</a></li>
-        <li><a href="#submit">Post a Notice</a></li>
+        <li><a href="#notices-section">Notices</a></li>
+        <li><a href="#categories-section">Categories</a></li>
+        <li><a href="#deadlines-section">Deadlines</a></li>
+        <li><a href="#submit-section">Post a Notice</a></li>
       </ul>
     </nav>
+    
   </header>
 
   <main id="main-content">
-    
-    <section id="notices">
+    <section id="notices-section" class="content-box">
       <h2>Latest Campus Announcements</h2>
-      
-      <div class="notices" id="notices-container">
-        <article class="notice">
-          <h3 class="notice-title">Early Registration for Kindergarten &amp; Grade 7</h3>
-          <p class="meta">
-            <time datetime="2026-01-12">12 January 2026</time> · <span class="tag">Academic</span>
-          </p>
-          <p class="notice-body">Early registration is open at the Registrar's Office from 8:00 AM to 4:00 PM. Bring a photocopy of the PSA Birth Certificate and SF9.</p>
+
+      <div id="notices-grid" class="notices">
+        <article class="notice pinned">
+          <div class="notice-header">
+            <span class="tag tag-pinned">Pinned · Academic</span>
+            <time datetime="2026-12-10">10 Dec 2026</time>
+          </div>
+          <h3>2nd Quarter Examination Schedule</h3>
+          <p>All Junior and Senior High School learners are advised to secure their examination permits from the Registrar's Office before Thursday.</p>
         </article>
 
         <article class="notice">
-          <h3 class="notice-title">Brigada Eskwela &amp; Campus Clean-Up Drive</h3>
-          <p class="meta">
-            <time datetime="2026-01-15">15 January 2026</time> · <span class="tag">Event</span>
-          </p>
-          <p class="notice-body">All parents, alumni, and student leaders are invited to join our campus-wide clean-up and classroom repainting this Saturday.</p>
+          <div class="notice-header">
+            <span class="tag tag-event">Campus Event</span>
+            <time datetime="2026-12-14">14 Dec 2026</time>
+          </div>
+          <h3>Intramurals and Sports Fest Opening</h3>
+          <p>The annual parade of athletes will start at 7:00 AM at the Cupang Covered Court. Learners must wear their respective grade-level team shirts.</p>
         </article>
 
         <article class="notice">
-          <h3 class="notice-title">Updated School Gate &amp; ID Policy</h3>
-          <p class="meta">
-            <time datetime="2026-01-18">18 January 2026</time> · <span class="tag">General</span>
-          </p>
-          <p class="notice-body">All learners must wear their official school ID upon entering the main gate. Visitors must log in at the guardhouse.</p>
+          <div class="notice-header">
+            <span class="tag tag-general">General Advisory</span>
+            <time datetime="2026-12-18">18 Dec 2026</time>
+          </div>
+          <h3>Brigada Eskwela and Campus Clean-Up Drive</h3>
+          <p>Parents, alumni, and SSLG student leaders are invited to join the Saturday morning clean-up around the school grounds and classrooms.</p>
         </article>
 
         <article class="notice">
-          <h3 class="notice-title">SSG &amp; SPG Leadership Election Filing</h3>
-          <p class="meta">
-            <time datetime="2026-01-20">20 January 2026</time> · <span class="tag">Event</span>
-          </p>
-          <p class="notice-body">Interested student candidates for Supreme Student Government may now claim their Certificate of Candidacy at the Guidance Office.</p>
+          <div class="notice-header">
+            <span class="tag tag-event">Campus Event</span>
+            <time datetime="2026-12-12">12 Dec 2026</time>
+          </div>
+          <h3>SSLG General Assembly &amp; Officers Meeting</h3>
+          <p>All classroom presidents and Supreme Secondary Learner Government officers will meet at the Audio-Visual Room at 3:30 PM.</p>
         </article>
 
         <article class="notice">
-          <h3 class="notice-title">Distribution of 2nd Quarter Report Cards</h3>
-          <p class="meta">
-            <time datetime="2026-01-22">22 January 2026</time> · <span class="tag">Academic</span>
-          </p>
-          <p class="notice-body">Parents and guardians are requested to meet with class advisers in their respective classrooms from 1:00 PM to 4:00 PM.</p>
+          <div class="notice-header">
+            <span class="tag tag-academic">Academic</span>
+            <time datetime="2026-12-16">16 Dec 2026</time>
+          </div>
+          <h3>Library Book Return &amp; Clearance Reminder</h3>
+          <p>Please return all borrowed DepEd textbooks and reference materials to the school library before the holiday break begins.</p>
         </article>
 
         <article class="notice">
-          <h3 class="notice-title">School Canteen Healthy Menu Advisory</h3>
-          <p class="meta">
-            <time datetime="2026-01-24">24 January 2026</time> · <span class="tag">General</span>
-          </p>
-          <p class="notice-body">In line with DepEd nutrition guidelines, only nutritious snacks and drinks will be served at the school canteen starting next week.</p>
+          <div class="notice-header">
+            <span class="tag tag-general">General Advisory</span>
+            <time datetime="2026-12-08">08 Dec 2026</time>
+          </div>
+          <h3>School ID and Prescribed Uniform Policy</h3>
+          <p>Learners must wear their official Cupang Integrated School ID and prescribed uniform upon entering the campus gate every school day.</p>
         </article>
       </div>
     </section>
 
-    <section id="submit">
-      <h2>Post a Notice</h2>
-      <div class="form-card" id="submit-container">
-        <form id="notice-form" action="#" method="post">
-          <p>
-            <label for="title">Notice Title</label><br>
-            <input type="text" id="title" name="title" required maxlength="100">
-          </p>
-          <p>
-            <label for="category">Category</label><br>
-            <select id="category" name="category">
-              <option value="academic">Academic</option>
-              <option value="event">Event</option>
-              <option value="general">General</option>
-            </select>
-          </p>
-          <p>
-            <label for="date">Date</label><br>
-            <input type="date" id="date" name="date">
-          </p>
-          <p>
-            <label for="message">Message</label><br>
-            <textarea id="message" name="message" rows="4" required></textarea>
-          </p>
-          <p>
-            <label for="email">Coordinator Email</label><br>
-            <input type="email" id="email" name="email" required>
-          </p>
-          <button type="submit" id="submit-btn">Post Notice</button>
-        </form>
-      </div>
-    </section>
+    <section id="submit-section" class="panel-box">
+      <h2>Post a New Notice</h2>
+      <p class="form-intro">Submit an announcement for review by the School Administration and SSLG.</p>
 
+      <form id="notice-form" action="#" method="post" class="notice-form">
+        <p>
+          <label for="notice-title">Notice Title</label>
+          <input type="text" id="notice-title" name="title" placeholder="e.g., General Assembly at Covered Court" required maxlength="100">
+        </p>
+
+        <fieldset>
+          <legend>Classification &amp; Date</legend>
+          <div class="form-row">
+            <p class="form-field">
+              <label for="notice-category">Category</label>
+              <select id="notice-category" name="category">
+                <option value="academic">Academic</option>
+                <option value="event">Campus Event</option>
+                <option value="general">General Advisory</option>
+              </select>
+            </p>
+
+            <p class="form-field">
+              <label for="notice-date">Effective Date</label>
+              <input type="date" id="notice-date" name="date" required>
+            </p>
+          </div>
+        </fieldset>
+
+        <p>
+          <label for="notice-message">Announcement Details</label>
+          <textarea id="notice-message" name="message" rows="3" placeholder="Write complete details, venue, and target grade levels..." required></textarea>
+        </p>
+
+        <p>
+          <label for="poster-email">Sender Email Address</label>
+          <input type="email" id="poster-email" name="email" placeholder="name@deped.gov.ph" required>
+        </p>
+
+        <button type="submit" id="submit-btn">Submit Notice</button>
+      </form>
+    </section>
   </main>
 
-  <!-- Sidebar / Aside para sa Deadlines (Step 5 ng Week 3 Lab) -->
-  <aside id="deadlines">
-    <h2>Upcoming Deadlines</h2>
-    <table>
-      <caption>Important Dates This Month</caption>
-      <thead>
-        <tr>
-          <th scope="col">Activity</th>
-          <th scope="col">Date</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Early Registration Ends</td>
-          <td>20 January</td>
-        </tr>
-        <tr>
-          <td>Division Science Fair Qualifier</td>
-          <td>25 January</td>
-        </tr>
-        <tr>
-          <td>3rd Quarter Examination</td>
-          <td>29 January</td>
-        </tr>
-      </tbody>
-    </table>
+  <aside id="deadlines-sidebar">
+    <section id="categories-section" class="panel-box">
+      <h2>Notice Categories</h2>
+      <ul class="category-list">
+        <li><strong>Academic:</strong> Exam schedules, clearance signing, and class advisories</li>
+        <li><strong>Campus Event:</strong> Intramurals, SSLG assemblies, and school programs</li>
+        <li><strong>General Advisory:</strong> Brigada Eskwela, ID policies, and campus safety</li>
+      </ul>
+    </section>
+
+    <section id="deadlines-section" class="panel-box">
+      <h2>Upcoming Deadlines</h2>
+      <table id="deadlines-table">
+        <caption>2nd Quarter SY 2026–2027</caption>
+        <thead>
+          <tr>
+            <th scope="col">Activity</th>
+            <th scope="col">Office</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clearance Signing</td>
+            <td>Registrar</td>
+            <td>11 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>Science Project Submission</td>
+            <td>Sci-Tech Dept</td>
+            <td>15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>Year-End School Assembly</td>
+            <td>SSLG / Admin</td>
+            <td>19 Dec 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   </aside>
 
   <footer id="site-footer">
-    <p>Cupang Integrated School — Campus Notices Board</p>
+    <p>&copy; 2026 Cupang Integrated School &bull; Campus Notices Board Project</p>
   </footer>
 
 </body>

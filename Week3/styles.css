@@ -1,12 +1,24 @@
+/* =========================================
+   1. CUPANG INTEGRATED SCHOOL VARIABLES
+   ========================================= */
 :root {
-  --brand: #0b3d91; 
-  --brand-soft: #fff3b0;  
-  --accent: #f4c430;      
+  --cis-blue: #1b3c73;        /* Primary School Royal Blue */
+  --cis-blue-dark: #122952;   /* Darker Blue for hover */
+  --cis-blue-soft: #e8eef8;   /* Soft Blue Tint */
+
+  --cis-red: #b91c1c;         /* School Accent Crimson Red */
+  --cis-red-soft: #fee2e2;    /* Soft Red Tint */
+
+  --cis-gold: #f59e0b;        /* School Gold Highlight */
+  --cis-gold-soft: #fef3c7;   /* Soft Gold Tint */
+  --cis-glow: rgba(245, 158, 11, 0.55); /* Glowing Gold Border on :target */
+
   --surface: #ffffff;
-  --page: #f4f7fa;
-  --text: #1f2933;
-  --border: #d9e2ec;
-  --radius: 8px;
+  --page: #f4f6f9;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --radius: 10px;
 }
 
 * {
@@ -16,12 +28,12 @@
 body {
   font-family: system-ui, sans-serif;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
-  background: var(--page);
-  color: var(--text);
+  background-color: var(--page);
+  color: var(--text-main);
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
 
 img {
@@ -29,62 +41,139 @@ img {
   height: auto;
 }
 
-header {
-  background: var(--brand);
-  color: white;
-  padding: 16px 24px;
+h1, h2, h3 {
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.25rem;
+  color: var(--cis-blue);
+  border-bottom: 2px solid var(--cis-gold);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   2. HEADER & FLEXBOX NAVIGATION
+   ========================================= */
+.site-header {
+  background-color: var(--cis-blue);
+  color: #ffffff;
+  padding: 18px 24px;
+  border-bottom: 5px solid var(--cis-gold);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  align-items: center;
+  gap: 16px 24px;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.brand-group h1 {
+.campus-logo {
+  width: 72px;
+  height: 72px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+  border: 2px solid var(--cis-gold);
+}
+
+.school-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cis-gold);
+  margin: 0 0 2px 0;
+}
+
+.site-header h1 {
   font-size: 1.5rem;
-  margin: 0;
+  margin-bottom: 4px;
 }
 
-.brand-group p {
+.tagline {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 nav a {
-  color: white;
+  display: inline-block;
+  color: #ffffff;
   text-decoration: none;
+  background-color: var(--cis-red);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
-nav a:hover {
-  text-decoration: underline;
+nav a:hover,
+nav a:focus {
+  background-color: var(--cis-gold);
+  color: var(--text-main);
+  outline: none;
 }
 
+/* =========================================
+   3. MAIN CONTENT & SIDEBAR CONTAINERS
+   ========================================= */
 main {
   max-width: 1100px;
   width: 100%;
   margin: 0 auto;
   padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 aside {
   padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
+.content-box {
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.panel-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--cis-blue);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* GLOW EFFECT KAPAG CLINICK SA NAVIGATION (:target) */
+section:target {
+  box-shadow: 0 0 0 3px var(--cis-gold), 0 0 20px 4px var(--cis-glow);
+  border-color: var(--cis-red);
+  background-color: var(--surface);
+  border-radius: var(--radius);
+}
+
+/* =========================================
+   4. NOTICES GRID & CARDS (MOBILE-FIRST)
+   ========================================= */
 .notices {
   display: grid;
   gap: 16px;
@@ -92,92 +181,200 @@ aside {
 }
 
 .notice {
-  background: var(--surface);
+  background-color: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent); /* Yellow accent line sa taas ng bawat notice card */
+  border-left: 5px solid var(--cis-blue);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 16px 18px;
+  margin-bottom: 0;
 }
 
+.notice.pinned {
+  border-left: 6px solid var(--cis-red);
+}
 
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
 
-.notice > h3 {
-  margin-top: 0;
+.notice h3 {
+  font-size: 1.08rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+  font-size: 0.94rem;
 }
 
 .tag {
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-weight: bold;
+  display: inline-block;
+  font-weight: 700;
   border-radius: 4px;
-  padding: 2px 8px;
-  font-size: 0.85rem;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+}
+
+.tag-pinned {
+  background-color: var(--cis-red);
+  color: #ffffff;
+}
+
+.tag-academic {
+  background-color: var(--cis-blue-soft);
+  color: var(--cis-blue);
+}
+
+.tag-event {
+  background-color: var(--cis-gold-soft);
+  color: #7c5200;
+}
+
+.tag-general {
+  background-color: var(--cis-red-soft);
+  color: var(--cis-red);
+}
+
+/* =========================================
+   5. CATEGORIES LIST & DEADLINES TABLE
+   ========================================= */
+.category-list {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.category-list li {
+  margin-bottom: 8px;
 }
 
 table {
-  border-collapse: collapse;
-  width: 100%;
-  background: var(--surface);
   display: block;
   overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+caption {
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 th, td {
   border: 1px solid var(--border);
-  padding: 8px;
+  padding: 8px 10px;
   text-align: left;
 }
 
 th {
-  background: var(--brand-soft);
-  color: var(--brand);
+  background-color: var(--cis-blue);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.form-card {
-  background: var(--surface);
+tbody tr:nth-child(even) {
+  background-color: var(--cis-blue-soft);
+}
+
+/* =========================================
+   6. NOTICE SUBMISSION FORM
+   ========================================= */
+.form-intro {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+fieldset {
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 20px;
-  max-width: 600px;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
 }
 
-.form-card p:first-child {
-  margin-top: 0;
+legend {
+  font-weight: 700;
+  color: var(--cis-blue);
+  padding: 0 6px;
+  font-size: 0.88rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-field {
+  flex: 1 1 180px;
+  margin: 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
 }
 
 input, select, textarea {
   width: 100%;
-  padding: 8px;
+  padding: 9px 11px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 6px;
   font: inherit;
+  font-size: 0.93rem;
+  background-color: var(--page);
+  color: var(--text-main);
 }
 
 input:focus, select:focus, textarea:focus {
-  outline: 3px solid var(--brand);
+  outline: 3px solid var(--cis-gold);
+  border-color: var(--cis-blue);
 }
 
 button {
-  background: var(--brand);
-  color: white;
+  width: 100%;
+  background-color: var(--cis-blue);
+  color: #ffffff;
   border: 0;
-  border-radius: var(--radius);
-  padding: 10px 20px;
+  border-radius: 6px;
+  padding: 11px 20px;
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
 }
 
 button:hover {
-  background: #163b69;
+  background-color: var(--cis-blue-dark);
 }
 
+/* =========================================
+   7. FOOTER
+   ========================================= */
 footer {
+  background-color: var(--cis-blue-dark);
+  color: #ffffff;
   text-align: center;
-  padding: 16px;
+  padding: 18px 16px;
+  font-size: 0.88rem;
+  border-top: 4px solid var(--cis-gold);
+  margin-top: 16px;
 }
 
-/* Step 4 & 5: Mobile-First Media Queries */
+/* =========================================
+   8. RESPONSIVE MEDIA QUERIES (MOBILE-FIRST)
+   ========================================= */
 @media (min-width: 600px) {
   .notices {
     grid-template-columns: repeat(2, 1fr);
@@ -186,8 +383,7 @@ footer {
 
 @media (min-width: 960px) {
   body {
-    grid-template-columns: 1fr 300px;
-    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr 320px;
     grid-template-areas:
       "header header"
       "main   aside"
@@ -196,15 +392,17 @@ footer {
 
   header {
     grid-area: header;
-    padding: 24px 32px;
+    padding: 22px 32px;
   }
 
   main {
     grid-area: main;
+    padding-left: 24px;
   }
 
   aside {
     grid-area: aside;
+    align-self: start;
     padding: 0 24px 0 0;
   }
 
